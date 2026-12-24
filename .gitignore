@@ -1,0 +1,6 @@
+/vendor/
+/.phpunit.cache/
+/phpunit.local.xml
+composer.lock
+.env
+*.log

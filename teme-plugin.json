@@ -1,0 +1,70 @@
+{
+    "manifest": 1,
+    "name": "krafty-sprouts/smart-image-matcher",
+    "code": "smart-image-matcher",
+    "label": "Smart Image Matcher",
+    "description": "Sets an article's featured image from a picture named after it. It knows the pictures you add while it is on, and never replaces a featured image.",
+    "version": "1.0.0",
+    "requires": {
+        "teme": "^1.30"
+    },
+    "plugin": "KraftySprouts\\SmartImageMatcher\\SmartImageMatcher",
+    "workerSafe": true,
+    "author": "Krafty Sprouts Media, LLC",
+    "author_url": "https://kraftysprouts.com",
+    "homepage": "https://github.com/Krafty-Sprouts-Media-LLC/smart-image-matcher-for-teme",
+    "license": "GPL-2.0-or-later",
+    "icon": "art/icon.png",
+    "capabilities": ["content.read", "content.write", "media.read", "jobs"],
+    "hooks": [
+        "MediaStored",
+        "MediaTrashed",
+        "MediaRestored",
+        "MediaDeleted",
+        "ContentSaved",
+        "ContentScheduled",
+        "ContentPublished",
+        "ContentUnpublished",
+        "ContentTrashed",
+        "ContentRestored",
+        "ContentDeleted"
+    ],
+    "jobs": [
+        { "key": "set-featured", "label": "Set featured images from new pictures", "tries": 1 },
+        { "key": "find-articles", "label": "Look for articles to match", "tries": 2, "backoff": [300] }
+    ],
+    "schedules": [
+        { "job": "set-featured", "every": "fifteen-minutes" },
+        { "job": "find-articles", "every": "day" }
+    ],
+    "owns": {
+        "tables": ["smart_image_matcher_pictures", "smart_image_matcher_articles"]
+    },
+    "contributes": {
+        "settings": [
+            {
+                "key": "types",
+                "type": "type",
+                "multiple": true,
+                "label": "Content types",
+                "description": "Which content gets featured images.",
+                "default": ["post"]
+            },
+            {
+                "key": "publish",
+                "type": "boolean",
+                "label": "Update published articles straight away",
+                "description": "Off, a published article's new featured image waits in its draft. An article with unpublished edits always waits, so your edits are never published for you.",
+                "default": true
+            },
+            {
+                "key": "never_use",
+                "type": "textarea",
+                "label": "Filenames never to use",
+                "description": "One a line, such as logo.png.",
+                "default": "",
+                "maxLength": 5000
+            }
+        ]
+    }
+}

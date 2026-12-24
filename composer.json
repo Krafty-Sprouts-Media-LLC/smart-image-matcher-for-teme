@@ -1,0 +1,25 @@
+{
+    "name": "krafty-sprouts/smart-image-matcher",
+    "type": "teme-plugin",
+    "description": "Smart Image Matcher for Teme: sets an article's featured image from a picture named after it.",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": "^8.4",
+        "teme/contracts": "^1.30"
+    },
+    "autoload": {
+        "psr-4": {
+            "KraftySprouts\\SmartImageMatcher\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Krafty Sprouts Media, LLC",
+            "homepage": "https://kraftysprouts.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/Krafty-Sprouts-Media-LLC/smart-image-matcher-for-teme/issues",
+        "docs": "https://github.com/Krafty-Sprouts-Media-LLC/smart-image-matcher-for-teme#readme"
+    }
+}
