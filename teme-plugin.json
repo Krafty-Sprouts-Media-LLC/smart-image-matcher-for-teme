@@ -4,7 +4,7 @@
     "code": "smart-image-matcher",
     "label": "Smart Image Matcher",
     "description": "Sets an article's featured image from a picture named after it. It knows the pictures you add while it is on, and never replaces a featured image.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "requires": {
         "teme": "^1.34"
     },

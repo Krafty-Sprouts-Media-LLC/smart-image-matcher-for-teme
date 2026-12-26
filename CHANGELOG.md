@@ -5,6 +5,12 @@ All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 26/12/2026
+
+### Changed
+
+- The README says what matches, how to use the plugin, what it can access, and what to check when a picture wasn't set. The plugin itself is unchanged.
+
 ## [1.0.0] - 26/12/2026
 
 ### Added
