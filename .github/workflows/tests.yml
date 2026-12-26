@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        teme: [v2.8.2, v4.1.0]
+        teme: [v2.12.0, v4.1.0]
 
     services:
       postgres:

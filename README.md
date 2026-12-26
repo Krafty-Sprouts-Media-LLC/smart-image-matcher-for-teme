@@ -20,7 +20,7 @@ Name a picture after an article, upload it, and it becomes that article's featur
 
 ## Install
 
-You need Teme 2.8 or later. In Teme, open **Plugins › Add plugin**, find Smart Image Matcher and turn it on.
+You need Teme 2.12 or later. In Teme, open **Plugins › Add plugin**, find Smart Image Matcher and turn it on.
 
 ## Configuration
 
