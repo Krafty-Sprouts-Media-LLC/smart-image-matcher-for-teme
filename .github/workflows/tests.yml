@@ -17,6 +17,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
+    # The oldest Teme the plugin says it works with, and the newest.
+    strategy:
+      fail-fast: false
+      matrix:
+        teme: [v2.8.2, v4.1.0]
+
     services:
       postgres:
         image: pgvector/pgvector:0.8.7-pg18-trixie@sha256:ab49524d18df7200b74ac9a475e1db6297fc1eb57da4c214c63d10ecc4b754fa
@@ -47,7 +53,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: temecms/teme
-          ref: v4.1.0
+          ref: ${{ matrix.teme }}
           persist-credentials: false
 
       - name: The plugin
@@ -59,8 +65,14 @@ jobs:
       - uses: ./.github/actions/prepare
 
       # Each check runs even when one before it failed, so one run shows everything.
-      - name: Tests
-        run: vendor/bin/pest --compact plugins/smart-image-matcher/tests
+      - name: The rules
+        run: vendor/bin/pest --compact --configuration=plugins/smart-image-matcher/tests/phpunit.xml
+        env:
+          TEME_PATH: ${{ github.workspace }}
+
+      - name: On Teme
+        if: success() || failure()
+        run: vendor/bin/pest --compact plugins/smart-image-matcher/tests/Kit
 
       - name: Analysis
         if: success() || failure()
