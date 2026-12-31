@@ -4,9 +4,9 @@
     "code": "smart-image-matcher",
     "label": "Smart Image Matcher",
     "description": "Sets an article's featured image from a picture named after it. It knows the pictures you add while it is on, and never replaces a featured image.",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "requires": {
-        "teme": "^1.34"
+        "teme": "^1.34 || ^2.0"
     },
     "plugin": "KraftySprouts\\SmartImageMatcher\\SmartImageMatcher",
     "workerSafe": true,
